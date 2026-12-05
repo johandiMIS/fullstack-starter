@@ -16,10 +16,5 @@ variable "default_tags" {
   default = {
     "Project" = "fullstack-starter"
   }
-}
 
-variable "github_repo" {
-  description = "GitHub repository name"
-  type        = string
-  default     = "johandiMIS/fullstack-starter"
 }

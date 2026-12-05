@@ -21,15 +21,11 @@ Run it once per AWS account. After that, it rarely changes.
 | `aws_s3_bucket_ownership_controls.tfstate` | Disables ACLs; access is controlled by IAM only |
 | `aws_s3_bucket_policy.tfstate` | Denies any request not made over HTTPS |
 | `aws_s3_bucket_lifecycle_configuration.tfstate` | Deletes old state versions after 30 days, keeping the 10 newest |
-| `aws_iam_openid_connect_provider.github` | Lets GitHub Actions sign in to AWS with short-lived OIDC tokens, no stored keys |
-| `aws_iam_role.tf_plan` | `fullstack-starter-tf-plan`: read-only plus state access, any branch or PR |
-| `aws_iam_role.tf_apply` | `fullstack-starter-tf-apply`: can change infrastructure, `main` branch only |
-| `aws_iam_policy.state_access` | `fullstack-starter-tf-state-access`: read/write state and lock files |
 
 ## Prerequisites
 
 - Terraform >= 1.10
-- AWS credentials for the target account: `aws sso login` (default profile).
+- AWS credentials for the target account (`aws login` or `aws sso login`).
   Check with `aws sts get-caller-identity`.
 
 ## First-time setup
@@ -96,42 +92,6 @@ terraform {
   }
 }
 ```
-
-## GitHub Actions setup
-
-After `terraform apply`, give the workflows the role ARNs. They are not secrets, so store them as **variables**.
-
-On GitHub: repo → **Settings** → **Secrets and variables** → **Actions** → **Variables** tab → **New repository variable**. Add three:
-
-| Name | Value | Source |
-|---|---|---|
-| `AWS_PLAN_ROLE_ARN` | `arn:aws:iam::774305588454:role/fullstack-starter-tf-plan` | `terraform output tf_plan_role_arn` |
-| `AWS_APPLY_ROLE_ARN` | `arn:aws:iam::774305588454:role/fullstack-starter-tf-apply` | `terraform output tf_apply_role_arn` |
-| `AWS_REGION` | `ap-southeast-1` | |
-
-With the GitHub CLI instead:
-
-```powershell
-gh variable set AWS_PLAN_ROLE_ARN  --body "$(terraform output -raw tf_plan_role_arn)"
-gh variable set AWS_APPLY_ROLE_ARN --body "$(terraform output -raw tf_apply_role_arn)"
-gh variable set AWS_REGION         --body "ap-southeast-1"
-```
-
-Use them in a workflow:
-
-```yaml
-permissions:
-  id-token: write   # required to request the OIDC token
-  contents: read
-
-steps:
-  - uses: aws-actions/configure-aws-credentials@v4
-    with:
-      role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}   # AWS_APPLY_ROLE_ARN in the apply job on main
-      aws-region: ${{ vars.AWS_REGION }}
-```
-
-If a job uses a GitHub `environment:`, its token's `sub` becomes `repo:<owner>/<repo>:environment:<name>`, and the apply role's trust policy must be updated to match.
 
 ## Notes
 
