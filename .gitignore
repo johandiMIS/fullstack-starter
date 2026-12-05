@@ -25,6 +25,39 @@ coverage/
 *.pem
 *.key
 
+# Terraform
+# Provider plugins and module cache (downloaded by `terraform init`)
+**/.terraform/
+
+# State files: these can contain secrets in PLAIN TEXT
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Saved plan files (also contain secrets and full resource details)
+*.tfplan
+tfplan
+*.plan
+
+# Variable files that hold secrets or personal overrides
+*.secret.tfvars
+*.local.tfvars
+*.auto.local.tfvars
+
+# Local override files (for one person's machine)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI config (can hold Terraform Cloud API tokens)
+.terraformrc
+terraform.rc
+
+# Crash logs
+crash.log
+crash.*.log
+
 # Logs
 *.log
 npm-debug.log*
