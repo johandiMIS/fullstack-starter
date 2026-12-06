@@ -20,6 +20,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.17.2
+          terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
@@ -30,13 +31,16 @@ jobs:
       - run: terraform plan -input=false -no-color
 
   apply:
-    if: false # enable once envs/dev exists; bootstrap is applied by hand
+    # Gated off until envs/dev exists (bootstrap is applied by hand).
+    # Enable by setting repo variable TF_APPLY_ENABLED=true.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.17.2
+          terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}

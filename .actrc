@@ -1,0 +1,5 @@
+-P ubuntu-latest=catthehacker/ubuntu:act-latest
+--env-file .github/act/.env.act
+--var AWS_REGION=ap-southeast-1
+--var AWS_PLAN_ROLE_ARN=
+--var AWS_APPLY_ROLE_ARN=
