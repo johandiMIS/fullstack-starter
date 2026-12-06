@@ -31,8 +31,6 @@ jobs:
       - run: terraform plan -input=false -no-color
 
   apply:
-    # Gated off until envs/dev exists (bootstrap is applied by hand).
-    # Enable by setting repo variable TF_APPLY_ENABLED=true.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

@@ -76,6 +76,8 @@ Delete the local state files only after `plan` reports no changes.
 
 ## Day-to-day use
 
+Changes normally go through a PR: the `plan` job shows the diff, and merging to `main` applies it automatically (see [CI workflows](ci-workflows.md)). To plan or apply by hand:
+
 ```powershell
 cd infra/terraform/bootstrap
 terraform init     # on a fresh clone

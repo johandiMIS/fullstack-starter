@@ -8,6 +8,9 @@ Workflow files live in [`.github/workflows`](../.github/workflows).
 
 Both jobs run in `infra/terraform/bootstrap` and sign in to AWS through GitHub OIDC. The role ARNs and region come from repository variables; see [Terraform bootstrap](terraform-bootstrap.md#github-actions-setup).
 
+> [!IMPORTANT]
+> `apply` is not gated. Every push to `main` that touches `infra/terraform/**` or the workflow runs `terraform apply -auto-approve`, so review the PR's `plan` output before merging.
+
 ## Running workflows locally with act
 
 [act](https://github.com/nektos/act) runs GitHub Actions jobs in Docker on your machine, so a workflow change can be checked before it is pushed. Run every command below from the repo root.
