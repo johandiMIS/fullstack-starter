@@ -19,7 +19,7 @@ variable "default_tags" {
 }
 
 variable "github_repo" {
-  description = "GitHub repository name"
+  description = "GitHub repository as it appears in the OIDC token's sub claim: owner@owner_id/repo@repo_id"
   type        = string
-  default     = "johandiMIS/fullstack-starter@1484224356"
+  default     = "johandiMIS/fullstack-starter"
 }
