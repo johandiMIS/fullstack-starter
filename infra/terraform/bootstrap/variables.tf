@@ -21,5 +21,5 @@ variable "default_tags" {
 variable "github_repo" {
   description = "GitHub repository name"
   type        = string
-  default     = "johandiMIS/fullstack-starter"
+  default     = "johandiMIS/fullstack-starter@1484224356"
 }
