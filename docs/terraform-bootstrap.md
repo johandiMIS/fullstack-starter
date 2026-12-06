@@ -1,5 +1,7 @@
 # Terraform bootstrap
 
+Code lives in [`infra/terraform/bootstrap`](../infra/terraform/bootstrap).
+
 Creates the S3 bucket that stores Terraform state for every environment in this repo.
 Run it once per AWS account. After that, it rarely changes.
 

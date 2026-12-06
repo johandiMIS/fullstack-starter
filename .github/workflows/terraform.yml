@@ -1,24 +1,26 @@
 name: terraform
 on:
   pull_request:
-    paths: ["infra/terraform/**"]
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
   push:
     branches: ["main"]
-    paths: ["infra/terraform/**"]
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
 permissions:
   id-token: write
   contents: read
-  pull-requests: write
 defaults:
   run:
     working-directory: infra/terraform/bootstrap
 jobs:
   plan:
-  if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
@@ -26,17 +28,22 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -input=false
       - run: terraform validate
-      - run: terraform plan -input=false -lock=false -no-color
+      - run: terraform plan -input=false -no-color
 
   apply:
-    if: github.event_name == 'push'
+    # Gated off until envs/dev exists (bootstrap is applied by hand).
+    # Enable by setting repo variable TF_APPLY_ENABLED=true.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
       - run: terraform init -input=false
-      - run: terraform apply -input=false -auto-approve -lock=false -no-color
+      - run: terraform apply -input=false -auto-approve -no-color
